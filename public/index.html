@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر الناس</title>
+<meta name="theme-color" content="#08080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<!-- boot -->
+<div id="boot" class="boot">
+  <div class="logo">📇</div>
+  <div class="spinner"></div>
+  <div class="small">لحظة…</div>
+</div>
+
+<!-- auth -->
+<div id="auth" class="screen hide">
+  <div class="authwrap">
+    <div class="logo">📇</div>
+    <div class="brand">دفتر <span>الناس</span></div>
+    <div class="tagline">بيانات الناس وأرقامهم وصورهم في مكان واحد</div>
+
+    <div class="tabs">
+      <button id="tab-login" class="on" data-tab="login">تسجيل الدخول</button>
+      <button id="tab-signup" data-tab="signup">حساب جديد</button>
+    </div>
+
+    <div id="auth-msg"></div>
+
+    <form id="form-login">
+      <div class="field"><label>الإيميل</label><input class="input" type="email" name="email" autocomplete="username" required dir="ltr"></div>
+      <div class="field"><label>الباسورد</label><input class="input" type="password" name="password" autocomplete="current-password" required dir="ltr"></div>
+      <button class="btn primary block" type="submit">دخول</button>
+    </form>
+
+    <form id="form-signup" class="hide">
+      <div class="field"><label>الإيميل</label><input class="input" type="email" name="email" autocomplete="username" required dir="ltr"></div>
+      <div class="field"><label>الباسورد (٦ حروف على الأقل)</label><input class="input" type="password" name="password" autocomplete="new-password" required dir="ltr"></div>
+      <div class="field"><label>تأكيد الباسورد</label><input class="input" type="password" name="password2" autocomplete="new-password" required dir="ltr"></div>
+      <button class="btn primary block" type="submit">إنشاء الحساب</button>
+      <p class="small muted" style="margin-top:12px;text-align:center">الحساب الجديد بيستنى موافقة المالك قبل ما يشتغل.</p>
+    </form>
+  </div>
+</div>
+
+<!-- pending / blocked -->
+<div id="pending" class="screen hide">
+  <div class="authwrap center" style="flex-direction:column;min-height:100vh">
+    <div class="logo">⏳</div>
+    <div class="brand">حسابك في الانتظار</div>
+    <div id="pending-text" class="tagline"></div>
+    <button class="btn block" id="pending-refresh" style="max-width:300px">تحقق تاني</button>
+    <button class="linkbtn" id="pending-logout" style="margin-top:14px">تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- main -->
+<div id="main" class="screen hide">
+  <header class="appbar">
+    <div class="row">
+      <div class="grow">
+        <h1 id="bar-title">دفتر <span>الناس</span></h1>
+        <div class="sub" id="bar-sub"></div>
+      </div>
+      <button class="avatar sm" id="bar-account" title="حسابي">👤</button>
+    </div>
+  </header>
+  <div id="searchwrap" class="searchwrap">
+    <div class="search">
+      <span>🔎</span>
+      <input id="search" type="search" placeholder="دور بالاسم أو الرقم أو التاج أو الملاحظات">
+      <button id="search-clear" class="hide" style="color:var(--muted)">✕</button>
+    </div>
+  </div>
+  <div id="view" class="grow"></div>
+  <button id="fab" class="fab" title="إضافة شخص">＋</button>
+  <nav class="bottomnav">
+    <button data-nav="list" class="on"><span class="ic">👥</span>الأشخاص</button>
+    <button data-nav="fav"><span class="ic">⭐</span>المفضلة</button>
+    <button data-nav="bd"><span class="ic">🎂</span>أعياد الميلاد</button>
+    <button data-nav="account"><span class="ic">⚙️</span>حسابي</button>
+  </nav>
+</div>
+
+<!-- detail -->
+<div id="detail" class="screen hide"></div>
+
+<!-- editor -->
+<div id="editor" class="screen hide"></div>
+
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
